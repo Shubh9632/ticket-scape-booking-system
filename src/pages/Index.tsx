@@ -83,35 +83,47 @@ const Index = () => {
           <h2 className="text-2xl font-bold text-center mb-10">How It Works</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                <Calendar className="h-8 w-8 text-primary" />
+            {/* Choose Movie & Time */}
+            <Link to="/movies" className="group">
+              <div className="flex flex-col items-center text-center p-4 transition-transform hover:transform hover:scale-105">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Calendar className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Choose Movie & Time</h3>
+                <p className="text-muted-foreground">
+                  Browse from a wide selection of movies and select your preferred showtime.
+                </p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Choose Movie & Time</h3>
-              <p className="text-muted-foreground">
-                Browse from a wide selection of movies and select your preferred showtime.
-              </p>
-            </div>
+            </Link>
             
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                <MapPin className="h-8 w-8 text-primary" />
+            {/* Select Your Seats - Links to the first movie for demonstration */}
+            <Link to={movies.length > 0 ? `/movies/${movies[0].id}` : "/movies"} className="group">
+              <div className="flex flex-col items-center text-center p-4 transition-transform hover:transform hover:scale-105">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <MapPin className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Select Your Seats</h3>
+                <p className="text-muted-foreground">
+                  Choose the best available seats from our interactive seating map.
+                </p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Select Your Seats</h3>
-              <p className="text-muted-foreground">
-                Choose the best available seats from our interactive seating map.
-              </p>
-            </div>
+            </Link>
             
-            <div className="flex flex-col items-center text-center p-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                <Clock className="h-8 w-8 text-primary" />
+            {/* Confirm & Pay - Links to the first movie and showtime for demonstration */}
+            <Link 
+              to={movies.length > 0 && movies[0].id ? `/booking/${movies[0].id}/st1` : "/movies"} 
+              className="group"
+            >
+              <div className="flex flex-col items-center text-center p-4 transition-transform hover:transform hover:scale-105">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Clock className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Confirm & Pay</h3>
+                <p className="text-muted-foreground">
+                  Review your booking details, make payment and receive your e-ticket.
+                </p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Confirm & Pay</h3>
-              <p className="text-muted-foreground">
-                Review your booking details, make payment and receive your e-ticket.
-              </p>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
